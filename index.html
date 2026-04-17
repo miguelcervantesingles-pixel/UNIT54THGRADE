@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>History Museum 4th Grade Vocab</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --pink: #FF6B9D; --purple: #9B59B6; --blue: #3498DB; --green: #2ECC71;
+    --yellow: #F1C40F; --orange: #FF8C42; --red: #E74C3C; --teal: #1ABC9C;
+    --dark: #2C3E50; --light: #FAFAFA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Nunito', sans-serif; background: #1a0533; min-height: 100vh; overflow-x: hidden; }
+
+  /* EMOJI BACKGROUND */
+  #emoji-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .emoji-float {
+    position: absolute; font-size: 28px; animation: floatUp linear infinite;
+    opacity: 0.45; user-select: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.45; }
+    90% { opacity: 0.45; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* SCREENS */
+  .screen { display: none; position: relative; z-index: 1; min-height: 100vh; padding: 20px 16px 40px; }
+  .screen.active { display: block; }
+
+  /* HEADER */
+  .game-header {
+    text-align: center; margin-bottom: 20px;
+    background: linear-gradient(135deg, #6C3483, #1A5276);
+    border-radius: 20px; padding: 16px 12px;
+    border: 3px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .game-title { font-family: 'Fredoka One', cursive; font-size: clamp(20px,5vw,34px); line-height: 1.2; }
+  .game-title .line1 { color: #FFD700; text-shadow: 2px 2px 0 #B7950B, 0 0 20px rgba(255,215,0,0.5); }
+  .game-title .line2 { color: #FF9FF3; font-size: clamp(14px,3.5vw,22px); }
+  .game-title .line3 { color: #74B9FF; font-size: clamp(11px,2.5vw,16px); margin-top: 4px; }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.95); border-radius: 20px;
+    padding: 24px 20px; margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  /* INPUTS */
+  input[type="text"], select {
+    width: 100%; padding: 14px 18px; border-radius: 14px;
+    border: 3px solid #DDD; font-size: 17px; font-family: 'Nunito', sans-serif;
+    outline: none; transition: border-color 0.3s; background: #fff;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--purple); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 50px;
+    font-family: 'Fredoka One', cursive; font-size: 20px; cursor: pointer;
+    border: none; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3); text-decoration: none;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn-primary { background: linear-gradient(135deg, #FF6B9D, #C44569); color: white; }
+  .btn-green { background: linear-gradient(135deg, #2ECC71, #27AE60); color: white; }
+  .btn-blue { background: linear-gradient(135deg, #3498DB, #2980B9); color: white; }
+  .btn-purple { background: linear-gradient(135deg, #9B59B6, #8E44AD); color: white; }
+  .btn-full { display: block; width: 100%; text-align: center; }
+
+  label { font-size: 16px; font-weight: 700; color: var(--dark); display: block; margin-bottom: 8px; }
+  .form-group { margin-bottom: 18px; }
+  h2 { font-family: 'Fredoka One', cursive; font-size: 24px; color: var(--purple); margin-bottom: 16px; }
+  h3 { font-family: 'Fredoka One', cursive; font-size: 19px; color: var(--dark); margin-bottom: 10px; }
+
+  /* CROSSWORD */
+  #crossword-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #crossword-grid {
+    display: inline-grid; gap: 3px;
+    background: var(--dark); padding: 3px; border-radius: 12px;
+    min-width: max-content;
+  }
+  .cw-cell {
+    width: 36px; height: 36px; background: white;
+    border-radius: 4px; position: relative; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  @media(max-width:480px){.cw-cell{width:28px;height:28px;}}
+  .cw-cell.black { background: var(--dark); cursor: default; border-radius: 4px; }
+  .cw-cell.active-word { background: #FFF9C4; }
+  .cw-cell.active-cell { background: #FFEB3B; }
+  .cw-cell.correct { background: #C8E6C9 !important; }
+  .cw-cell.wrong { background: #FFCDD2 !important; animation: shake 0.4s; }
+  .cw-cell input {
+    width: 100%; height: 100%; border: none; background: transparent;
+    text-align: center; font-size: 14px; font-weight: 800;
+    text-transform: uppercase; font-family: 'Nunito', sans-serif;
+    outline: none; cursor: pointer; color: var(--dark); caret-color: transparent;
+    padding: 0;
+  }
+  @media(max-width:480px){.cw-cell input{font-size:11px;}}
+  .cell-number {
+    position: absolute; top: 1px; left: 2px; font-size: 8px;
+    font-weight: 800; color: var(--purple); line-height: 1; pointer-events: none;
+  }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+
+  /* CLUE POPUP */
+  #clue-popup {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: white; border-radius: 20px; padding: 16px 20px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5); z-index: 1000;
+    max-width: 90vw; width: 400px; display: none;
+    border: 3px solid var(--purple);
+  }
+  #clue-popup .clue-num { font-family: 'Fredoka One', cursive; color: var(--purple); font-size: 18px; }
+  #clue-popup .clue-text { font-size: 15px; font-weight: 700; color: var(--dark); margin-top: 6px; }
+  #clue-popup .clue-dir { font-size: 12px; color: #888; margin-top: 4px; }
+  #clue-popup button { margin-top: 10px; padding: 6px 16px; border-radius: 20px; border: none; background: var(--purple); color: white; font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+  /* CLUES LIST */
+  .clues-section { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .clues-col { flex: 1; min-width: 140px; }
+  .clues-col h4 { font-family: 'Fredoka One', cursive; color: var(--orange); font-size: 16px; margin-bottom: 8px; }
+  .clue-item {
+    padding: 8px 12px; margin-bottom: 6px; border-radius: 10px;
+    background: #f8f0ff; cursor: pointer; font-size: 13px;
+    border: 2px solid transparent; transition: all 0.2s; font-weight: 600;
+  }
+  .clue-item:hover, .clue-item.selected { background: #e8d5ff; border-color: var(--purple); }
+  .clue-item.solved { background: #d4edda; color: #666; text-decoration: line-through; }
+  .clue-num-badge { font-family: 'Fredoka One', cursive; color: var(--purple); margin-right: 4px; }
+
+  /* ANSWER INPUT */
+  #answer-area {
+    background: #f0f4ff; border-radius: 16px; padding: 14px;
+    margin-bottom: 14px; display: none;
+  }
+  #answer-area label { color: var(--purple); font-size: 14px; margin-bottom: 6px; }
+  #answer-input-row { display: flex; gap: 10px; }
+  #answer-input-row input { flex: 1; font-size: 16px; text-transform: uppercase; font-weight: 700; }
+  #answer-input-row button { padding: 10px 20px; border-radius: 12px; border: none; background: var(--green); color: white; font-family: 'Fredoka One', cursive; font-size: 17px; cursor: pointer; white-space: nowrap; }
+
+  /* MATCH ACTIVITY */
+  #match-container { position: relative; }
+  .match-columns { display: flex; justify-content: space-between; gap: 10px; }
+  .match-col { flex: 1; }
+  .match-item {
+    padding: 10px 14px; margin-bottom: 10px; border-radius: 14px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    border: 3px solid transparent; transition: all 0.2s;
+    text-align: center; min-height: 50px; display: flex; align-items: center; justify-content: center;
+    position: relative; user-select: none;
+  }
+  .match-word { background: #EBF5FB; border-color: var(--blue); color: var(--dark); }
+  .match-icon { background: #FEF9E7; border-color: var(--orange); font-size: 22px; flex-direction: column; gap: 2px; }
+  .match-icon span { font-size: 10px; font-weight: 700; color: #888; }
+  .match-item.selected { border-color: var(--purple) !important; background: #E8DAEF !important; transform: scale(1.04); }
+  .match-item.matched { background: #D5F5E3 !important; border-color: var(--green) !important; opacity: 0.8; }
+  .match-item.wrong-match { animation: shake 0.4s; background: #FADBD8 !important; }
+  #match-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+  /* PROGRESS */
+  .progress-bar-wrap { background: #EEE; border-radius: 20px; height: 18px; overflow: hidden; margin: 10px 0; }
+  .progress-bar-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--green), var(--teal)); transition: width 0.5s; }
+
+  /* SCORE */
+  .score-badge {
+    display: inline-block; padding: 6px 16px; border-radius: 20px;
+    font-family: 'Fredoka One', cursive; font-size: 18px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange)); color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* LEADERBOARD */
+  .lb-tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+  .lb-tab {
+    flex: 1; padding: 10px; border-radius: 14px; text-align: center;
+    font-family: 'Fredoka One', cursive; font-size: 17px; cursor: pointer;
+    border: 3px solid transparent; transition: all 0.2s;
+  }
+  .lb-tab.tab-a { background: #EBF5FB; color: var(--blue); border-color: var(--blue); }
+  .lb-tab.tab-b { background: #FEF9E7; color: var(--orange); border-color: var(--orange); }
+  .lb-tab.active { transform: scale(1.05); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .lb-entry {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-radius: 14px; margin-bottom: 8px;
+    background: #f8f0ff; border: 2px solid #E8D5FF;
+    transition: all 0.3s;
+  }
+  .lb-entry.current-user { background: #FFE8F5; border-color: var(--pink); }
+  .lb-rank { font-family: 'Fredoka One', cursive; font-size: 22px; min-width: 36px; text-align: center; }
+  .lb-name { flex: 1; font-weight: 700; font-size: 15px; }
+  .lb-score { font-family: 'Fredoka One', cursive; font-size: 20px; color: var(--purple); }
+  .lb-medal { font-size: 22px; }
+
+  /* FINAL SCORE */
+  .final-score-circle {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: linear-gradient(135deg, #6C3483, #1A5276);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    border: 5px solid #FFD700;
+  }
+  .final-score-num { font-family: 'Fredoka One', cursive; font-size: 52px; color: #FFD700; line-height: 1; }
+  .final-score-den { font-size: 18px; color: rgba(255,255,255,0.8); font-weight: 700; }
+
+  /* ANIMATIONS */
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes popIn { 0%{transform:scale(0);opacity:0} 80%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+  @keyframes confetti-fall { 0%{transform:translateY(-10px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+  .bounce { animation: bounce 0.6s infinite; }
+  .pop-in { animation: popIn 0.4s ease; }
+  .confetti-piece {
+    position: fixed; width: 12px; height: 12px; top: -10px;
+    animation: confetti-fall 2.5s ease-in forwards; z-index: 9999;
+    border-radius: 2px; pointer-events: none;
+  }
+
+  /* NOTIFICATION */
+  #notification {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: white; border-radius: 20px; padding: 14px 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 9000;
+    font-family: 'Fredoka One', cursive; font-size: 18px;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    border: 3px solid var(--green); max-width: 90vw; text-align: center;
+  }
+  #notification.show { transform: translateX(-50%) translateY(0); }
+  #notification.error { border-color: var(--red); }
+
+  /* KEYBOARD (mobile) */
+  #virtual-kb {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0;
+    background: #2C3E50; padding: 10px; z-index: 800;
+    border-top: 3px solid var(--purple);
+  }
+  .kb-row { display: flex; justify-content: center; gap: 5px; margin-bottom: 5px; }
+  .kb-key {
+    width: 32px; height: 40px; border-radius: 8px;
+    background: white; border: none; font-family: 'Fredoka One', cursive;
+    font-size: 16px; cursor: pointer; color: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    transition: transform 0.1s;
+  }
+  @media(max-width:360px){.kb-key{width:26px;height:36px;font-size:13px;}}
+  .kb-key:active { transform: scale(0.9); }
+  .kb-key.special { width: 50px; background: var(--purple); color: white; font-size: 12px; }
+
+  /* STARS */
+  .stars-row { font-size: 36px; text-align: center; margin: 12px 0; letter-spacing: 4px; }
+
+  /* TABS NAV */
+  .tab-nav {
+    display: flex; background: rgba(255,255,255,0.1); border-radius: 16px;
+    padding: 4px; margin-bottom: 16px; gap: 4px;
+  }
+  .tab-nav-btn {
+    flex: 1; padding: 10px 6px; border-radius: 12px; border: none;
+    font-family: 'Fredoka One', cursive; font-size: 14px; cursor: pointer;
+    color: rgba(255,255,255,0.6); background: transparent; transition: all 0.2s;
+  }
+  .tab-nav-btn.active { background: white; color: var(--purple); }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive; font-size: 26px; text-align: center;
+    color: #FFD700; text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    margin-bottom: 16px;
+  }
+
+  /* Group badge */
+  .group-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 20px;
+    font-family: 'Fredoka One', cursive; font-size: 15px; margin-left: 8px;
+  }
+  .group-a { background: var(--blue); color: white; }
+  .group-b { background: var(--orange); color: white; }
+
+  /* info rows */
+  .info-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .info-chip {
+    background: rgba(255,255,255,0.15); border-radius: 20px; padding: 6px 14px;
+    font-size: 13px; font-weight: 700; color: white;
+  }
+</style>
+</head>
+<body>
+
+<div id="emoji-bg"></div>
+
+<!-- SCREEN 1: LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="game-header">
+    <div class="game-title">
+      <div class="line1">🏛️ HISTORY MUSEUM 🏛️</div>
+      <div class="line2">4th Grade Vocabulary</div>
+      <div class="line3">✏️ Teacher: Lizbeth ✏️</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="text-align:center;color:var(--purple);">👋 Welcome, Student!</h2>
+    <p style="text-align:center;color:#666;margin-bottom:20px;font-size:15px;">Please enter your information to start playing!</p>
+    <div class="form-group">
+      <label>📝 Your Full Name:</label>
+      <input type="text" id="player-name" placeholder="Write your name here..." autocomplete="off" />
+    </div>
+    <div class="form-group">
+      <label>👥 Select Your Group:</label>
+      <select id="player-group">
+        <option value="">-- Choose Group --</option>
+        <option value="A">Group A 🔵</option>
+        <option value="B">Group B 🟠</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="startGame()">
+      🚀 Let's Play!
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 2: CROSSWORD -->
+<div id="screen-crossword" class="screen">
+  <div class="game-header">
+    <div class="game-title">
+      <div class="line1">🏛️ HISTORY MUSEUM 🏛️</div>
+      <div class="line2">4th Grade Vocabulary</div>
+      <div class="line3">✏️ Teacher: Lizbeth ✏️</div>
+    </div>
+    <div class="info-row" style="justify-content:center;margin-top:10px;margin-bottom:0;">
+      <span class="info-chip" id="player-display">Player</span>
+      <span class="score-badge" id="cw-score-display">Score: 0</span>
+      <span class="info-chip" id="cw-progress-display">0/13</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="color:var(--purple);font-size:21px;margin-bottom:10px;">
+      📖 Activity 1: Crossword Puzzle
+    </div>
+    <p style="font-size:13px;color:#666;text-align:center;margin-bottom:14px;">
+      Tap a cell or a clue to select a word. Read the clue in Spanish and type the answer in English!
+    </p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="cw-progress-bar" style="width:0%"></div>
+    </div>
+    <div style="text-align:center;margin:10px 0;">
+      <div id="crossword-container">
+        <div id="crossword-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="answer-area" class="card" style="margin-bottom:12px;">
+    <label id="clue-selected-text">Select a word...</label>
+    <div id="answer-input-row">
+      <input type="text" id="answer-input" placeholder="Type answer..." autocomplete="off" autocorrect="off" spellcheck="false" maxlength="20" />
+      <button onclick="submitAnswer()">✅ OK</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="clues-section">
+      <div class="clues-col">
+        <h4>➡️ Across</h4>
+        <div id="clues-across"></div>
+      </div>
+      <div class="clues-col">
+        <h4>⬇️ Down</h4>
+        <div id="clues-down"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-bottom:20px;">
+    <button class="btn btn-green btn-full" id="btn-finish-cw" onclick="finishCrossword()" style="display:none;">
+      ✨ Go to Activity 2 ✨
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 3: MATCH -->
+<div id="screen-match" class="screen">
+  <div class="game-header">
+    <div class="game-title">
+      <div class="line1">🏛️ HISTORY MUSEUM 🏛️</div>
+      <div class="line2">4th Grade Vocabulary</div>
+      <div class="line3">✏️ Teacher: Lizbeth ✏️</div>
+    </div>
+    <div class="info-row" style="justify-content:center;margin-top:10px;margin-bottom:0;">
+      <span class="info-chip" id="player-display2">Player</span>
+      <span class="score-badge" id="match-score-display">Score: 0</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="color:var(--orange);font-size:21px;margin-bottom:10px;">
+      🎨 Activity 2: Match & Relate
+    </div>
+    <p style="font-size:13px;color:#666;text-align:center;margin-bottom:14px;">
+      Tap a word, then tap its matching picture to connect them! ✏️
+    </p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="match-progress-bar" style="width:0%;background:linear-gradient(90deg,#FF6B9D,#FF8C42)"></div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:#999;margin:6px 0 14px;">
+      <span id="match-progress-txt">0 / 13 matched</span>
+    </p>
+    <div id="match-container">
+      <svg id="match-svg" style="pointer-events:none;"></svg>
+      <div class="match-columns">
+        <div class="match-col" id="match-words-col"></div>
+        <div class="match-col" id="match-icons-col"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="btn btn-purple btn-full" id="btn-finish-match" onclick="finishMatch()" style="display:none;">
+      🏆 See My Final Score! 🏆
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 4: RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="game-header">
+    <div class="game-title">
+      <div class="line1">🏛️ HISTORY MUSEUM 🏛️</div>
+      <div class="line2">4th Grade Vocabulary</div>
+      <div class="line3">✏️ Teacher: Lizbeth ✏️</div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <div class="section-title" style="color:var(--purple);">🏆 Final Results! 🏆</div>
+    <div id="final-player-name" style="font-family:'Fredoka One',cursive;font-size:22px;color:var(--dark);margin-bottom:8px;"></div>
+    <div class="final-score-circle pop-in">
+      <div class="final-score-num" id="final-score-num">10</div>
+      <div class="final-score-den">out of 10</div>
+    </div>
+    <div class="stars-row" id="stars-row">⭐⭐⭐⭐⭐</div>
+    <div id="result-message" style="font-size:17px;font-weight:700;color:var(--purple);margin-bottom:16px;"></div>
+    <div style="background:#f8f0ff;border-radius:14px;padding:14px;margin-bottom:16px;text-align:left;">
+      <div style="font-weight:700;color:var(--dark);margin-bottom:8px;">📊 Score Breakdown:</div>
+      <div id="score-breakdown" style="font-size:14px;color:#555;line-height:2;"></div>
+    </div>
+    <button class="btn btn-blue btn-full" onclick="showLeaderboard()">
+      👀 See Leaderboards!
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 5: LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+  <div class="game-header">
+    <div class="game-title">
+      <div class="line1">🏛️ HISTORY MUSEUM 🏛️</div>
+      <div class="line2">4th Grade Vocabulary</div>
+      <div class="line3">✏️ Teacher: Lizbeth ✏️</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="color:var(--yellow);">🏅 Leaderboards 🏅</div>
+    <p style="text-align:center;font-size:13px;color:#666;margin-bottom:14px;">Live rankings for each group!</p>
+    <div class="lb-tabs">
+      <div class="lb-tab tab-a active" id="tab-a" onclick="switchLbTab('A')">🔵 Group A</div>
+      <div class="lb-tab tab-b" id="tab-b" onclick="switchLbTab('B')">🟠 Group B</div>
+    </div>
+    <div id="lb-content-A" class="lb-content">
+      <div style="text-align:center;color:#999;padding:20px;">Loading...</div>
+    </div>
+    <div id="lb-content-B" class="lb-content" style="display:none;">
+      <div style="text-align:center;color:#999;padding:20px;">Loading...</div>
+    </div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-primary btn-full" onclick="playAgain()">🔄 Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLUE POPUP -->
+<div id="clue-popup">
+  <div class="clue-num" id="popup-clue-num"></div>
+  <div class="clue-text" id="popup-clue-text"></div>
+  <div class="clue-dir" id="popup-clue-dir"></div>
+  <button onclick="closeCluePopup()">Got it! 👍</button>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification">✅ Correct!</div>
+
+<!-- VIRTUAL KEYBOARD -->
+<div id="virtual-kb">
+  <div class="kb-row" id="kb-row1"></div>
+  <div class="kb-row" id="kb-row2"></div>
+  <div class="kb-row" id="kb-row3"></div>
+</div>
+
+<script>
+// ====== FIREBASE CONFIG ======
+// ====== FIREBASE REST API (no SDK needed) ======
+const FB_URL = "https://crucigramainside-out-4to-default-rtdb.firebaseio.com";
+
+async function fbSet(path, data){
+  try{
+    const res = await fetch(FB_URL+path+".json", {
+      method:"PUT", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(data)
+    });
+    return res.ok;
+  } catch(e){ console.warn("Firebase write error:",e); return false; }
+}
+
+async function fbPush(path, data){
+  try{
+    const res = await fetch(FB_URL+path+".json", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(data)
+    });
+    return res.ok;
+  } catch(e){ console.warn("Firebase push error:",e); return false; }
+}
+
+async function fbGet(path){
+  try{
+    const res = await fetch(FB_URL+path+".json");
+    if(!res.ok) return null;
+    return await res.json();
+  } catch(e){ console.warn("Firebase read error:",e); return null; }
+}
+
+// ====== EMOJI BACKGROUND ======
+const EMOJIS = ['😀','😄','😊','🎉','⭐','🌟','💫','🏛️','📚','✏️','🎨','🎵','🌈','💡','🏆','🎯','💪','🌺','🦋','🎭','🎪','🌸','✨','🎁','🎈','🧠','👾','🦄','🌍','🔬'];
+const emojiBg = document.getElementById('emoji-bg');
+for(let i=0;i<30;i++){
+  const el = document.createElement('div');
+  el.className = 'emoji-float';
+  el.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+  el.style.cssText = `left:${Math.random()*100}%;animation-duration:${6+Math.random()*10}s;animation-delay:${-Math.random()*12}s;font-size:${18+Math.random()*20}px`;
+  emojiBg.appendChild(el);
+}
+
+// ====== SOUNDS ======
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+function playSound(type){
+  try{
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    if(type==='correct'){
+      o.frequency.setValueAtTime(523,AC.currentTime);
+      o.frequency.setValueAtTime(659,AC.currentTime+0.1);
+      o.frequency.setValueAtTime(784,AC.currentTime+0.2);
+      g.gain.setValueAtTime(0.3,AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+0.5);
+      o.start(AC.currentTime); o.stop(AC.currentTime+0.5);
+    } else if(type==='wrong'){
+      o.type='sawtooth';
+      o.frequency.setValueAtTime(200,AC.currentTime);
+      o.frequency.setValueAtTime(150,AC.currentTime+0.15);
+      g.gain.setValueAtTime(0.2,AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+0.3);
+      o.start(AC.currentTime); o.stop(AC.currentTime+0.3);
+    } else if(type==='win'){
+      const notes=[523,659,784,1047];
+      notes.forEach((f,i)=>{
+        const o2=AC.createOscillator(),g2=AC.createGain();
+        o2.connect(g2); g2.connect(AC.destination);
+        o2.frequency.value=f; g2.gain.setValueAtTime(0.2,AC.currentTime+i*0.12);
+        g2.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+i*0.12+0.3);
+        o2.start(AC.currentTime+i*0.12); o2.stop(AC.currentTime+i*0.12+0.3);
+      });
+    } else if(type==='click'){
+      o.frequency.value=440; g.gain.setValueAtTime(0.1,AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+0.08);
+      o.start(AC.currentTime); o.stop(AC.currentTime+0.08);
+    }
+  }catch(e){}
+}
+
+// ====== GAME STATE ======
+let player = { name:'', group:'' };
+let cwScore = 0, matchScore = 0;
+let cwPenalties = 0, matchPenalties = 0;
+let cwSolved = 0;
+let matchSolved = 0;
+let selectedClue = null;
+let selectedMatchWord = null;
+let selectedMatchIcon = null;
+let matchAttempts = {};
+
+// ====== CROSSWORD DATA ======
+// Concepts: DO A CARTWHEEL, USE A SMARTPHONE, WHISTLE A TUNE, PLAY AN INSTRUMENT,
+// SPEAK ENGLISH, TIE MY SHOES, NURSE, PHOTOGRAPHER, POP STAR, PAINTER,
+// MOVIE STAR, SOCCER PLAYER, SCIENTIST
+
+const WORDS = [
+  { id:1,  word:'DO A CARTWHEEL',     dir:'across', clue_es:'Hacer una pirueta lateral con el cuerpo (acción)', num:1 },
+  { id:2,  word:'USE A SMARTPHONE',   dir:'down',   clue_es:'Utilizar un teléfono inteligente moderno (acción)', num:2 },
+  { id:3,  word:'WHISTLE A TUNE',     dir:'across', clue_es:'Silbar una melodía con los labios (acción)', num:3 },
+  { id:4,  word:'PLAY AN INSTRUMENT', dir:'down',   clue_es:'Tocar un instrumento musical como guitarra o piano (acción)', num:4 },
+  { id:5,  word:'SPEAK ENGLISH',      dir:'across', clue_es:'Hablar el idioma del Reino Unido y Estados Unidos (acción)', num:5 },
+  { id:6,  word:'TIE MY SHOES',       dir:'down',   clue_es:'Atar los cordones de los zapatos (acción)', num:6 },
+  { id:7,  word:'NURSE',              dir:'across', clue_es:'Una persona que cuida enfermos en el hospital (profesión)', num:7 },
+  { id:8,  word:'PHOTOGRAPHER',       dir:'down',   clue_es:'Una persona que toma fotografías como trabajo (profesión)', num:8 },
+  { id:9,  word:'POP STAR',           dir:'across', clue_es:'Una persona famosa que canta música pop (profesión)', num:9 },
+  { id:10, word:'PAINTER',            dir:'down',   clue_es:'Una persona que pinta cuadros o paredes (profesión)', num:10 },
+  { id:11, word:'MOVIE STAR',         dir:'across', clue_es:'Una persona famosa que actúa en películas (profesión)', num:11 },
+  { id:12, word:'SOCCER PLAYER',      dir:'down',   clue_es:'Un deportista que juega fútbol profesionalmente (profesión)', num:12 },
+  { id:13, word:'SCIENTIST',          dir:'across', clue_es:'Una persona que hace experimentos científicos (profesión)', num:13 },
+];
+
+// LAYOUT uses full phrases; spaces become black separator cells
+// Each entry: {id, row, col, dir} — word/clue pulled from WORDS
+const LAYOUT = [
+  { id:1,  dir:'across', row:0,  col:0  },  // DO A CARTWHEEL      (14 chars w spaces)
+  { id:2,  dir:'down',   row:0,  col:5  },  // USE A SMARTPHONE    
+  { id:3,  dir:'across', row:3,  col:0  },  // WHISTLE A TUNE      
+  { id:4,  dir:'down',   row:0,  col:14 },  // PLAY AN INSTRUMENT  
+  { id:5,  dir:'across', row:6,  col:0  },  // SPEAK ENGLISH       
+  { id:6,  dir:'down',   row:6,  col:11 },  // TIE MY SHOES        
+  { id:7,  dir:'across', row:9,  col:0  },  // NURSE               
+  { id:8,  dir:'down',   row:3,  col:19 },  // PHOTOGRAPHER        
+  { id:9,  dir:'across', row:11, col:0  },  // POP STAR            
+  { id:10, dir:'down',   row:9,  col:5  },  // PAINTER             
+  { id:11, dir:'across', row:13, col:0  },  // MOVIE STAR          
+  { id:12, dir:'down',   row:11, col:8  },  // SOCCER PLAYER       
+  { id:13, dir:'across', row:16, col:0  },  // SCIENTIST           
+];
+
+// Merge word/clue data into layout
+LAYOUT.forEach(l => {
+  const w = WORDS.find(w=>w.id===l.id);
+  l.word = w.word; l.clue_es = w.clue_es; l.num = w.num;
+});
+
+// Build grid — spaces in phrases become black separator cells
+const GRID_ROWS = 19, GRID_COLS = 22;
+let gridData = [];
+for(let r=0;r<GRID_ROWS;r++){
+  gridData.push([]);
+  for(let c=0;c<GRID_COLS;c++){
+    gridData[r].push({ letter:'', black:true, space:false, num:'', words:[], input:null });
+  }
+}
+
+LAYOUT.forEach(word => {
+  let col = word.col, row = word.row;
+  let firstLetter = true;
+  for(let i=0;i<word.word.length;i++){
+    let ch = word.word[i];
+    let r = word.dir==='across' ? word.row : word.row+i;
+    let c = word.dir==='across' ? word.col+i : word.col;
+    if(r>=GRID_ROWS || c>=GRID_COLS) continue;
+    if(ch === ' '){
+      // Space cell — black but visually a small gap
+      gridData[r][c].black = true;
+      gridData[r][c].space = true;
+      firstLetter = true;
+    } else {
+      gridData[r][c].letter = ch;
+      gridData[r][c].black = false;
+      gridData[r][c].space = false;
+      gridData[r][c].words.push({id:word.id, dir:word.dir, pos:i});
+      if(firstLetter){ gridData[r][c].num = word.num; firstLetter=false; }
+    }
+  }
+});
+
+let wordStates = {};
+LAYOUT.forEach(w=>{ wordStates[w.id] = { solved:false, tries:0 }; });
+
+// ====== MATCH DATA ======
+const MATCH_ITEMS = [
+  { id:1,  word:'DO A CARTWHEEL',    emoji:'🤸', label:'Cartwheel' },
+  { id:2,  word:'USE A SMARTPHONE',  emoji:'📱', label:'Smartphone' },
+  { id:3,  word:'WHISTLE A TUNE',    emoji:'🎶', label:'Whistle' },
+  { id:4,  word:'PLAY AN INSTRUMENT',emoji:'🎸', label:'Instrument' },
+  { id:5,  word:'SPEAK ENGLISH',     emoji:'🗣️', label:'English' },
+  { id:6,  word:'TIE MY SHOES',      emoji:'👟', label:'Shoes' },
+  { id:7,  word:'NURSE',             emoji:'👩‍⚕️', label:'Nurse' },
+  { id:8,  word:'PHOTOGRAPHER',      emoji:'📷', label:'Camera' },
+  { id:9,  word:'POP STAR',          emoji:'🎤', label:'Microphone' },
+  { id:10, word:'PAINTER',           emoji:'🎨', label:'Palette' },
+  { id:11, word:'MOVIE STAR',        emoji:'🎬', label:'Movie' },
+  { id:12, word:'SOCCER PLAYER',     emoji:'⚽', label:'Soccer' },
+  { id:13, word:'SCIENTIST',         emoji:'🔬', label:'Microscope' },
+];
+
+let matchPairs = {}; // wordId -> iconId matched
+let matchLines = [];
+let matchWordSel = null, matchIconSel = null;
+
+// ====== NOTIFICATION ======
+function showNotif(msg, type='ok'){
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.className = type==='error' ? 'show error' : 'show';
+  setTimeout(()=>n.className='',2000);
+}
+
+// ====== CONFETTI ======
+function spawnConfetti(){
+  const colors=['#FF6B9D','#FFD700','#3498DB','#2ECC71','#9B59B6','#FF8C42'];
+  for(let i=0;i<40;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.5}s;animation-duration:${2+Math.random()*1.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3500);
+  }
+}
+
+// ====== SCREENS ======
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ====== LOGIN ======
+function startGame(){
+  const name = document.getElementById('player-name').value.trim();
+  const group = document.getElementById('player-group').value;
+  if(!name){ showNotif('Please enter your name! 📝','error'); return; }
+  if(!group){ showNotif('Please select your group! 👥','error'); return; }
+  AC.resume();
+  player = { name, group };
+  playSound('click');
+  document.getElementById('player-display').textContent = `👤 ${name} | Group ${group}`;
+  document.getElementById('player-display2').textContent = `👤 ${name} | Group ${group}`;
+  buildCrossword();
+  showScreen('crossword');
+}
+
+// ====== BUILD CROSSWORD ======
+function buildCrossword(){
+  const grid = document.getElementById('crossword-grid');
+  grid.style.gridTemplateColumns = `repeat(${GRID_COLS}, 1fr)`;
+  grid.innerHTML = '';
+  for(let r=0;r<GRID_ROWS;r++){
+    for(let c=0;c<GRID_COLS;c++){
+      const cell = document.createElement('div');
+      const d = gridData[r][c];
+      if(d.black && d.space){
+        cell.className='cw-cell black'; cell.style.cssText='background:#2C3E50;width:8px;min-width:8px;';
+      } else if(d.black){
+        cell.className='cw-cell black';
+      } else {
+        cell.className='cw-cell';
+        if(d.num){ const n=document.createElement('span'); n.className='cell-number'; n.textContent=d.num; cell.appendChild(n); }
+        const inp = document.createElement('input');
+        inp.type='text'; inp.maxLength=1;
+        inp.setAttribute('data-row',r); inp.setAttribute('data-col',c);
+        inp.setAttribute('readonly','true');
+        inp.addEventListener('click',()=>{ AC.resume(); onCellClick(r,c); });
+        cell.appendChild(inp);
+        d.input = inp;
+      }
+      grid.appendChild(cell);
+    }
+  }
+  buildCluesList();
+  setupVirtualKeyboard();
+  updateCwScore();
+}
+
+function buildCluesList(){
+  const across = document.getElementById('clues-across');
+  const down = document.getElementById('clues-down');
+  across.innerHTML=''; down.innerHTML='';
+  LAYOUT.filter(w=>w.dir==='across').forEach(w=>{
+    const el=document.createElement('div');
+    el.className='clue-item'; el.id=`clue-item-${w.id}`;
+    el.innerHTML=`<span class="clue-num-badge">${w.num}.</span>${w.clue_es}`;
+    el.onclick=()=>selectClue(w.id);
+    across.appendChild(el);
+  });
+  LAYOUT.filter(w=>w.dir==='down').forEach(w=>{
+    const el=document.createElement('div');
+    el.className='clue-item'; el.id=`clue-item-${w.id}`;
+    el.innerHTML=`<span class="clue-num-badge">${w.num}.</span>${w.clue_es}`;
+    el.onclick=()=>selectClue(w.id);
+    down.appendChild(el);
+  });
+}
+
+function onCellClick(r,c){
+  const d = gridData[r][c];
+  if(!d.words.length) return;
+  // Find a word that uses this cell
+  let wordId = null;
+  if(selectedClue){
+    const found = d.words.find(w=>w.id===selectedClue);
+    wordId = found ? selectedClue : d.words[0].id;
+  } else {
+    wordId = d.words[0].id;
+  }
+  selectClue(wordId, false);
+  showCluePopup(wordId);
+}
+
+function selectClue(wordId, scroll=true){
+  selectedClue = wordId;
+  // Unhighlight all
+  for(let r=0;r<GRID_ROWS;r++) for(let c=0;c<GRID_COLS;c++){
+    const d=gridData[r][c];
+    if(!d.black){ const cell=d.input.parentElement; cell.classList.remove('active-word','active-cell'); }
+  }
+  document.querySelectorAll('.clue-item').forEach(el=>el.classList.remove('selected'));
+
+  const word = LAYOUT.find(w=>w.id===wordId);
+  if(!word) return;
+  if(wordStates[wordId].solved) return;
+
+  // Highlight word cells (skip space cells)
+  for(let i=0;i<word.word.length;i++){
+    let r=word.dir==='across'?word.row:word.row+i;
+    let c=word.dir==='across'?word.col+i:word.col;
+    if(r<GRID_ROWS&&c<GRID_COLS&&!gridData[r][c].black&&!gridData[r][c].space){
+      gridData[r][c].input.parentElement.classList.add('active-word');
+    }
+  }
+  // Highlight first empty letter cell
+  for(let i=0;i<word.word.length;i++){
+    let r=word.dir==='across'?word.row:word.row+i;
+    let c=word.dir==='across'?word.col+i:word.col;
+    if(r<GRID_ROWS&&c<GRID_COLS&&!gridData[r][c].black&&!gridData[r][c].space&&gridData[r][c].input&&gridData[r][c].input.value===''){
+      gridData[r][c].input.parentElement.classList.add('active-cell');
+      break;
+    }
+  }
+
+  const clueEl = document.getElementById(`clue-item-${wordId}`);
+  if(clueEl){ clueEl.classList.add('selected'); if(scroll) clueEl.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+
+  // Show answer area
+  const ansArea = document.getElementById('answer-area');
+  ansArea.style.display = 'block';
+  document.getElementById('clue-selected-text').textContent = `${word.num}. (${word.dir}) — ${word.clue_es}`;
+  document.getElementById('answer-input').value = '';
+  document.getElementById('answer-input').focus();
+
+  // Virtual keyboard
+  document.getElementById('virtual-kb').style.display = 'block';
+}
+
+function showCluePopup(wordId){
+  const word = LAYOUT.find(w=>w.id===wordId);
+  if(!word) return;
+  const popup = document.getElementById('clue-popup');
+  document.getElementById('popup-clue-num').textContent = `${word.num}. ${word.dir.toUpperCase()}`;
+  document.getElementById('popup-clue-text').textContent = word.clue_es;
+  document.getElementById('popup-clue-dir').textContent = `Answer: ${word.word.split(' ').map(w=>w.length).join(' + ')} letters (${word.word.split(' ').length} words)`;
+  popup.style.display = 'block';
+  setTimeout(closeCluePopup, 4000);
+}
+function closeCluePopup(){ document.getElementById('clue-popup').style.display='none'; }
+
+function submitAnswer(){
+  if(!selectedClue) return;
+  const word = LAYOUT.find(w=>w.id===selectedClue);
+  if(!word || wordStates[word.id].solved) return;
+  const rawAnswer = document.getElementById('answer-input').value.trim().toUpperCase();
+  const answer = rawAnswer.replace(/\s+/g,' ').trim();
+  if(!answer){ showNotif('Type your answer! ✏️','error'); return; }
+
+  wordStates[word.id].tries++;
+
+  if(answer === word.word){
+    playSound('correct');
+    wordStates[word.id].solved = true;
+    cwSolved++;
+    // Fill cells (skip space cells)
+    for(let i=0;i<word.word.length;i++){
+      let r=word.dir==='across'?word.row:word.row+i;
+      let c=word.dir==='across'?word.col+i:word.col;
+      if(r<GRID_ROWS&&c<GRID_COLS&&!gridData[r][c].black&&!gridData[r][c].space&&gridData[r][c].input){
+        gridData[r][c].input.value=word.word[i];
+        gridData[r][c].input.parentElement.classList.add('correct');
+        gridData[r][c].input.parentElement.classList.remove('active-word','active-cell');
+      }
+    }
+    const clueEl = document.getElementById(`clue-item-${word.id}`);
+    if(clueEl) clueEl.classList.add('solved');
+    document.getElementById('answer-area').style.display='none';
+    document.getElementById('virtual-kb').style.display='none';
+    selectedClue = null;
+    const msg = wordStates[word.id].tries===1 ? '🎉 Perfect! First try!' : `✅ Correct! (${wordStates[word.id].tries} tries)`;
+    showNotif(msg);
+    if(wordStates[word.id].tries > 2) cwPenalties += 0.25;
+    updateCwScore();
+    if(cwSolved===LAYOUT.length){
+      spawnConfetti();
+      playSound('win');
+      setTimeout(()=>{
+        document.getElementById('btn-finish-cw').style.display='block';
+        showNotif('🏆 Crossword Complete!!! Amazing!');
+      },500);
+    }
+  } else {
+    playSound('wrong');
+    showNotif('❌ Not quite! Try again!', 'error');
+    // Shake active cells (skip space cells)
+    for(let i=0;i<word.word.length;i++){
+      let r=word.dir==='across'?word.row:word.row+i;
+      let c=word.dir==='across'?word.col+i:word.col;
+      if(r<GRID_ROWS&&c<GRID_COLS&&!gridData[r][c].black&&!gridData[r][c].space&&gridData[r][c].input){
+        const cell=gridData[r][c].input.parentElement;
+        cell.classList.add('wrong');
+        setTimeout(()=>cell.classList.remove('wrong'),500);
+      }
+    }
+    document.getElementById('answer-input').value='';
+  }
+}
+
+function updateCwScore(){
+  const base = (cwSolved/LAYOUT.length)*5;
+  const score = Math.max(0, base - cwPenalties).toFixed(2);
+  cwScore = parseFloat(score);
+  document.getElementById('cw-score-display').textContent = `⭐ ${cwScore.toFixed(1)}/5`;
+  document.getElementById('cw-progress-display').textContent = `${cwSolved}/${LAYOUT.length}`;
+  document.getElementById('cw-progress-bar').style.width = `${(cwSolved/LAYOUT.length)*100}%`;
+}
+
+function finishCrossword(){
+  playSound('click');
+  // Give points for unsolved words
+  buildMatchActivity();
+  showScreen('match');
+}
+
+// ====== VIRTUAL KEYBOARD ======
+function setupVirtualKeyboard(){
+  const rows=[
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['⌫','Z','X','C','V','B','N','M','✅']
+  ];
+  rows.forEach((row,ri)=>{
+    const rowEl = document.getElementById(`kb-row${ri+1}`);
+    rowEl.innerHTML='';
+    row.forEach(k=>{
+      const btn=document.createElement('button');
+      btn.className='kb-key'+(k==='⌫'||k==='✅'?' special':'');
+      btn.textContent=k;
+      btn.onclick=()=>{
+        const inp=document.getElementById('answer-input');
+        if(k==='⌫'){ inp.value=inp.value.slice(0,-1); }
+        else if(k==='✅'){ submitAnswer(); }
+        else { inp.value+=k; }
+        playSound('click');
+      };
+      rowEl.appendChild(btn);
+    });
+  });
+}
+
+// ====== MATCH ACTIVITY ======
+function buildMatchActivity(){
+  // Shuffle words and icons
+  const words = [...MATCH_ITEMS].sort(()=>Math.random()-0.5);
+  const icons = [...MATCH_ITEMS].sort(()=>Math.random()-0.5);
+
+  const wordsCol = document.getElementById('match-words-col');
+  const iconsCol = document.getElementById('match-icons-col');
+  wordsCol.innerHTML=''; iconsCol.innerHTML='';
+  matchPairs={}; matchWordSel=null; matchIconSel=null; matchLines=[];
+  matchSolved=0; matchPenalties=0;
+  document.getElementById('match-svg').innerHTML='';
+
+  words.forEach(item=>{
+    const el=document.createElement('div');
+    el.className='match-item match-word';
+    el.id=`mw-${item.id}`; el.textContent=item.word;
+    el.setAttribute('data-id',item.id);
+    el.onclick=()=>onMatchWordClick(item.id);
+    wordsCol.appendChild(el);
+  });
+
+  icons.forEach(item=>{
+    const el=document.createElement('div');
+    el.className='match-item match-icon';
+    el.id=`mi-${item.id}`;
+    el.innerHTML=`${item.emoji}<span>${item.label}</span>`;
+    el.setAttribute('data-id',item.id);
+    el.onclick=()=>onMatchIconClick(item.id);
+    iconsCol.appendChild(el);
+  });
+
+  // Resize SVG
+  setTimeout(resizeMatchSvg,100);
+}
+
+function resizeMatchSvg(){
+  const cont=document.getElementById('match-container');
+  const svg=document.getElementById('match-svg');
+  svg.setAttribute('width',cont.offsetWidth);
+  svg.setAttribute('height',cont.offsetHeight);
+  redrawLines();
+}
+
+function onMatchWordClick(id){
+  if(matchPairs[id]) return;
+  playSound('click');
+  document.querySelectorAll('.match-word').forEach(el=>el.classList.remove('selected'));
+  matchWordSel = id;
+  document.getElementById(`mw-${id}`).classList.add('selected');
+  if(matchIconSel) checkMatch();
+}
+function onMatchIconClick(id){
+  const alreadyMatched = Object.values(matchPairs).includes(id);
+  if(alreadyMatched) return;
+  playSound('click');
+  document.querySelectorAll('.match-icon').forEach(el=>el.classList.remove('selected'));
+  matchIconSel = id;
+  document.getElementById(`mi-${id}`).classList.add('selected');
+  if(matchWordSel) checkMatch();
+}
+
+function checkMatch(){
+  const wId=matchWordSel, iId=matchIconSel;
+  if(!wId||!iId) return;
+  matchWordSel=null; matchIconSel=null;
+  if(!matchAttempts[wId]) matchAttempts[wId]=0;
+  matchAttempts[wId]++;
+
+  if(wId===iId){
+    playSound('correct');
+    matchPairs[wId]=iId;
+    matchSolved++;
+    document.getElementById(`mw-${wId}`).classList.remove('selected');
+    document.getElementById(`mi-${iId}`).classList.remove('selected');
+    document.getElementById(`mw-${wId}`).classList.add('matched');
+    document.getElementById(`mi-${iId}`).classList.add('matched');
+    if(matchAttempts[wId]>2) matchPenalties+=0.15;
+    drawLine(wId,iId,'#2ECC71');
+    showNotif('🎉 Great match!');
+    updateMatchScore();
+    document.getElementById('match-progress-txt').textContent=`${matchSolved} / ${MATCH_ITEMS.length} matched`;
+    document.getElementById('match-progress-bar').style.width=`${(matchSolved/MATCH_ITEMS.length)*100}%`;
+    if(matchSolved===MATCH_ITEMS.length){
+      spawnConfetti(); playSound('win');
+      setTimeout(()=>{
+        document.getElementById('btn-finish-match').style.display='block';
+        showNotif('🏆 All matched! Incredible!');
+      },400);
+    }
+  } else {
+    playSound('wrong');
+    showNotif('❌ Not a match! Try again!','error');
+    const wEl=document.getElementById(`mw-${wId}`);
+    const iEl=document.getElementById(`mi-${iId}`);
+    wEl.classList.remove('selected'); iEl.classList.remove('selected');
+    wEl.classList.add('wrong-match'); iEl.classList.add('wrong-match');
+    setTimeout(()=>{ wEl.classList.remove('wrong-match'); iEl.classList.remove('wrong-match'); },500);
+    drawLine(wId,iId,'#E74C3C');
+    setTimeout(()=>{ matchLines=matchLines.filter(l=>l.wId!==wId||l.iId!==iId); redrawLines(); },600);
+  }
+}
+
+function drawLine(wId,iId,color){
+  const cont=document.getElementById('match-container');
+  const svg=document.getElementById('match-svg');
+  const wEl=document.getElementById(`mw-${wId}`);
+  const iEl=document.getElementById(`mi-${iId}`);
+  const contRect=cont.getBoundingClientRect();
+  const wRect=wEl.getBoundingClientRect();
+  const iRect=iEl.getBoundingClientRect();
+  const x1=wRect.right-contRect.left;
+  const y1=(wRect.top+wRect.bottom)/2-contRect.top;
+  const x2=iRect.left-contRect.left;
+  const y2=(iRect.top+iRect.bottom)/2-contRect.top;
+  matchLines.push({wId,iId,x1,y1,x2,y2,color});
+  redrawLines();
+}
+
+function redrawLines(){
+  const svg=document.getElementById('match-svg');
+  const cont=document.getElementById('match-container');
+  svg.setAttribute('width',cont.offsetWidth);
+  svg.setAttribute('height',cont.offsetHeight);
+  svg.innerHTML='';
+  matchLines.forEach(l=>{
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',l.x1); line.setAttribute('y1',l.y1);
+    line.setAttribute('x2',l.x2); line.setAttribute('y2',l.y2);
+    line.setAttribute('stroke',l.color); line.setAttribute('stroke-width','3');
+    line.setAttribute('stroke-linecap','round');
+    if(l.color==='#2ECC71') line.setAttribute('stroke-dasharray','none');
+    svg.appendChild(line);
+  });
+}
+
+function updateMatchScore(){
+  const base=(matchSolved/MATCH_ITEMS.length)*5;
+  const score=Math.max(0,base-matchPenalties);
+  matchScore=score;
+  document.getElementById('match-score-display').textContent=`⭐ ${score.toFixed(1)}/5`;
+}
+
+// ====== FINISH MATCH ======
+function finishMatch(){
+  playSound('win');
+  const total = Math.min(10, cwScore+matchScore);
+  const roundedTotal = Math.round(total*10)/10;
+
+  document.getElementById('final-player-name').textContent = `🎓 ${player.name} | Group ${player.group}`;
+  document.getElementById('final-score-num').textContent = roundedTotal.toFixed(1);
+
+  // Stars
+  const stars = roundedTotal>=9?5:roundedTotal>=7?4:roundedTotal>=5?3:roundedTotal>=3?2:1;
+  document.getElementById('stars-row').textContent='⭐'.repeat(stars)+'☆'.repeat(5-stars);
+
+  // Message
+  const msgs=['Keep practicing! 💪','Good effort! 🙂','Good job! 👍','Great work! 🎉','EXCELLENT! 🏆'];
+  document.getElementById('result-message').textContent=msgs[stars-1];
+
+  // Breakdown
+  document.getElementById('score-breakdown').innerHTML=`
+    <div>📖 Crossword: <strong>${cwScore.toFixed(1)} / 5</strong> points</div>
+    <div>🎨 Matching: <strong>${matchScore.toFixed(1)} / 5</strong> points</div>
+    <div>📊 Total: <strong>${roundedTotal.toFixed(1)} / 10</strong></div>
+    <div style="margin-top:6px;font-size:12px;color:#999;">⚠️ Extra attempts deduct up to 0.25 pts per word</div>
+  `;
+
+  // Save to Firebase
+  saveScore(player.name, player.group, roundedTotal);
+  spawnConfetti();
+  showScreen('results');
+}
+
+// ====== FIREBASE ======
+function saveScore(name, group, score){
+  const key = name.replace(/[^a-zA-Z0-9]/g,"_")+"_"+Date.now();
+  const data = { name, group, score, timestamp: Date.now() };
+  fbSet("/leaderboard/group"+group+"/"+key, data);
+}
+
+function showLeaderboard(){
+  playSound('click');
+  showScreen('leaderboard');
+  loadLeaderboard('A');
+  loadLeaderboard('B');
+  // Real-time listeners
+  loadLeaderboard('A');
+  loadLeaderboard('B');
+  // Poll every 10s for live updates
+  clearInterval(window._lbInterval);
+  window._lbInterval = setInterval(()=>{ loadLeaderboard('A'); loadLeaderboard('B'); }, 10000);
+}
+
+function renderLeaderboard(group, data){
+  const cont = document.getElementById(`lb-content-${group}`);
+  if(!data){ cont.innerHTML='<div style="text-align:center;color:#999;padding:20px;">No scores yet!</div>'; return; }
+  const entries = Object.values(data)
+    .sort((a,b)=>b.score-a.score)
+    .slice(0,20);
+  const medals=['🥇','🥈','🥉'];
+  cont.innerHTML = entries.map((e,i)=>`
+    <div class="lb-entry ${e.name===player.name?'current-user':''}">
+      <div class="lb-rank" style="color:${i===0?'#FFD700':i===1?'#C0C0C0':i===2?'#CD7F32':'#9B59B6'}">${medals[i]||`#${i+1}`}</div>
+      <div class="lb-name">${e.name}${e.name===player.name?' 👈 You':''}</div>
+      <div class="lb-score">${parseFloat(e.score).toFixed(1)}</div>
+    </div>
+  `).join('');
+  if(!entries.length) cont.innerHTML='<div style="text-align:center;color:#999;padding:20px;">No scores yet!</div>';
+}
+
+async function loadLeaderboard(group){
+  const data = await fbGet("/leaderboard/group"+group);
+  renderLeaderboard(group, data);
+}
+
+function switchLbTab(group){
+  document.getElementById('lb-content-A').style.display = group==='A'?'block':'none';
+  document.getElementById('lb-content-B').style.display = group==='B'?'block':'none';
+  document.getElementById('tab-a').classList.toggle('active',group==='A');
+  document.getElementById('tab-b').classList.toggle('active',group==='B');
+  playSound('click');
+}
+
+function playAgain(){
+  playSound('click');
+  // Reset all state
+  cwScore=0; matchScore=0; cwPenalties=0; matchPenalties=0;
+  cwSolved=0; matchSolved=0; selectedClue=null;
+  matchAttempts={}; matchPairs={}; matchWordSel=null; matchIconSel=null; matchLines=[];
+  LAYOUT.forEach(w=>{ wordStates[w.id]={solved:false,tries:0}; });
+  document.getElementById('player-name').value='';
+  document.getElementById('player-group').value='';
+  document.getElementById('btn-finish-cw').style.display='none';
+  document.getElementById('btn-finish-match').style.display='none';
+  document.getElementById('answer-area').style.display='none';
+  document.getElementById('virtual-kb').style.display='none';
+  // Remove firebase listeners
+  clearInterval(window._lbInterval);
+  showScreen('login');
+}
+
+// ====== RESIZE HANDLER ======
+window.addEventListener('resize',()=>{
+  if(document.getElementById('screen-match').classList.contains('active')) resizeMatchSvg();
+});
+
+// ====== INITIAL SETUP ======
+document.getElementById('answer-input').addEventListener('keydown',(e)=>{
+  if(e.key==='Enter') submitAnswer();
+});
+</script>
+</body>
+</html>
